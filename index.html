@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f2938">
+<meta name="description" content="Interactive Bellabeat wellness analysis case study: Fitbit activity, sleep and marketing insights.">
+<title>Bellabeat Wellness Analysis — Interactive Case Study</title>
+<style>
+:root { --navy:#122b3c; --navy2:#0b2333; --ink:#193244; --muted:#647584; --bg:#edf4f4; --line:#dce7e7; --mint:#0f9e82; --mint-dark:#087863; --mint-pale:#dcf6ed; --violet:#7869d5; --violet-pale:#eeebff; --peach:#ffdfcb; --white:#fff; --shadow:0 18px 60px rgba(16,54,65,.1); }
+* { box-sizing:border-box; }
+html,body { height:100%; margin:0; }
+body { background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; }
+button,a { -webkit-tap-highlight-color:transparent; }
+button { font:inherit; cursor:pointer; }
+button:focus-visible,a:focus-visible { outline:3px solid #14af8d; outline-offset:3px; }
+a { color:#0a7966; text-underline-offset:3px; }
+.app { min-height:100vh; display:grid; grid-template-columns:264px minmax(0,1fr); }
+.sidebar { background:linear-gradient(160deg,var(--navy),var(--navy2)); color:#fff; padding:30px 20px 20px 25px; display:flex; flex-direction:column; position:relative; }
+.brand { display:flex; gap:11px; align-items:center; padding:2px 0 31px; }
+.brand-symbol { width:38px;height:38px; border:1px solid #4a8b85; border-radius:13px; display:grid; place-items:center; background:rgba(122,240,200,.1); color:#98e6cb; }
+.brand strong { display:block; font-size:15px; letter-spacing:.025em; }
+.brand small { display:block; font-size:11px; color:#8cb7b8; letter-spacing:.11em; text-transform:uppercase; margin-top:2px; }
+.sidebar-label { font-size:10px; color:#7fa6ad; letter-spacing:.17em; text-transform:uppercase; font-weight:800; padding:0 12px 12px; }
+.slide-list { display:flex; flex-direction:column; gap:6px; }
+.slide-link { border:0; width:100%; text-align:left; display:flex; align-items:center; gap:12px; padding:11px 12px; color:#a9c2c7; background:transparent; border-radius:12px; font-size:13px; font-weight:600; transition:background .15s ease,color .15s ease; }
+.slide-link:hover { background:rgba(255,255,255,.07); color:#fff; }
+.slide-link.active { background:rgba(89,229,183,.15); color:#f2fffc; }
+.nav-num { flex:0 0 27px; width:27px;height:27px; border:1px solid #416272; display:grid; place-items:center; border-radius:8px; font-size:11px; color:#9dc0c4; }
+.slide-link.active .nav-num { background:#5bd8b0; color:#0a3440; border-color:#5bd8b0; }
+.sidebar-footer { margin-top:auto; padding:30px 10px 8px; color:#8cafb5; font-size:12px; line-height:1.6; }
+.sidebar-footer a { color:#b4e7d8; }
+.main { min-width:0; padding:29px clamp(20px,4.5vw,80px) 24px; display:flex; flex-direction:column; }
+.topline { display:flex; justify-content:space-between; gap:15px; align-items:center; margin-bottom:22px; }
+.eyebrow { color:var(--mint-dark); font-weight:800; font-size:11px; letter-spacing:.16em; text-transform:uppercase; }
+.topline-right { display:flex;align-items:center;gap:12px;color:#7a9299;font-size:12px; }
+.topline-right span { border:1px solid #d0e0e0; border-radius:100px;padding:6px 12px; background:#fafefe; }
+.stage { flex:1; position:relative; display:flex; min-height:570px; }
+.slide { width:100%; min-height:100%; border-radius:26px; background:#fff; padding:clamp(26px,4.7vw,65px); box-shadow:var(--shadow); display:none; position:relative; overflow:hidden; flex-direction:column; }
+.slide.active { display:flex; animation:appear .28s ease-out; }
+@keyframes appear { from{opacity:.5;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+.slide::after { content:''; width:260px;height:260px;border:44px solid rgba(31,185,151,.045);position:absolute;border-radius:50%;right:-145px;bottom:-130px;pointer-events:none; }
+.slide-tag { display:flex;align-items:center;gap:10px; font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#11836d; margin-bottom:19px; }
+.slide-tag::before { content:'';width:20px;height:3px;border-radius:3px;background:#18bb90; }
+h1,h2,h3,p { margin-top:0; }
+h1 { font-size:clamp(40px,5.1vw,73px); letter-spacing:-.055em; line-height:1.06; max-width:800px; margin-bottom:24px; color:#123343; }
+h2 { font-size:clamp(29px,3.4vw,50px); letter-spacing:-.045em; line-height:1.14; margin-bottom:15px; color:#123343; }
+h3 { font-size:17px; letter-spacing:-.015em; margin-bottom:7px; }
+.lead { font-size:clamp(15px,1.45vw,19px); color:#577181; max-width:730px; line-height:1.62; margin-bottom:23px; }
+.muted { color:var(--muted); }
+.highlight { color:var(--mint-dark); }
+.smallcaps { font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:#81959b; }
+.pill { display:inline-block; border:1px solid #cceae0; background:#f0faf6; color:#117b67; border-radius:50px;padding:6px 12px;font-size:12px;font-weight:700; }
+.pill.violet { color:#6353b7; background:#f3f0ff;border-color:#e5e0ff; }
+.cover { background:radial-gradient(circle at 90% 5%,#d8f7eb 0,#fff 35%),#fff; }
+.cover .cover-orb { width:260px;height:260px;background:linear-gradient(135deg,#d2faec,#c5c8ff);border-radius:52% 48% 64% 36%; position:absolute; right:7%;top:13%;opacity:.64;display:grid;place-items:center; transform:rotate(-9deg); }
+.cover-orb svg { width:125px;transform:rotate(9deg); }
+.cover .intro { position:relative; z-index:1; max-width:770px; padding-top:4.5vh; }
+.cover .hero-sub { max-width:600px; font-size:18px;color:#56707a; margin-bottom:30px; }
+.cover-badges { display:flex;gap:9px;flex-wrap:wrap; }
+.cover-bottom { display:grid;grid-template-columns:repeat(3,1fr);margin-top:auto;gap:14px;padding-top:44px;position:relative;z-index:1; }
+.hero-stat { border:1px solid var(--line);border-radius:15px;padding:18px 18px 14px;background:#ffffffc9; }
+.hero-stat strong { display:block;color:var(--navy);font-size:clamp(24px,2.7vw,38px);line-height:1.25;letter-spacing:-.04em; }
+.hero-stat span { display:block;color:#71858d;font-size:12px;margin-top:4px; }
+.two-col { display:grid;grid-template-columns:1.04fr .96fr;gap:24px;align-items:stretch; }
+.cards { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px; }
+.panel { background:#f7faf9;border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0; }
+.panel.white { background:#fff; }
+.panel.mint { background:#edfaf5;border-color:#d3f0e4; }
+.panel.violet { background:#f5f3ff;border-color:#e9e4ff; }
+.panel.orange { background:#fff5ec;border-color:#fbe6d1; }
+.panel p { color:#627b83;font-size:14px;line-height:1.58;margin-bottom:0; }
+.card-icon { width:39px;height:39px;background:#e3f4ee;border-radius:13px;color:#0e8a73;display:grid;place-items:center;font-size:20px;margin-bottom:23px; }
+.card-icon.purple { background:#ece8ff;color:#7866ca; }
+.card-icon.orange { background:#ffebdb;color:#c16d34; }
+.question { display:flex;gap:13px;align-items:flex-start; padding:16px 0;border-bottom:1px solid #e2eeee;font-size:17px;font-weight:650; }
+.question:last-child { border-bottom:0; }
+.qn { color:var(--mint-dark);background:#dff6eb;border-radius:9px;padding:4px 9px;font-size:13px;font-weight:850; }
+.big-n { font-size:clamp(28px,3vw,45px);font-weight:850;letter-spacing:-.045em;color:#123848;line-height:1.2; }
+.big-n small { font-size:15px;letter-spacing:0;font-weight:600;color:#71858c; }
+.stat-row { display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:18px; }
+.stat-tile { border:1px solid var(--line); border-radius:16px; padding:18px 17px;background:#fbfdfd; }
+.stat-tile .smallcaps { display:block;margin-bottom:5px; }
+.bar-track { height:24px; background:#e6f0ef; border-radius:12px; overflow:hidden; }
+.bar-fill {height:100%;border-radius:12px;background:linear-gradient(90deg,#17ac8e,#66d9b8);}
+.bar-fill.sunday { background:linear-gradient(90deg,#8772df,#b6a6f4); }
+.bar-chart {padding:20px 25px 19px; background:#f8fbfa;border-radius:18px;border:1px solid #e0eae9; }
+.bar-line {display:grid;grid-template-columns:130px minmax(0,1fr) 90px;gap:12px;align-items:center;margin-bottom:21px;font-size:14px; }
+.bar-line:last-child {margin-bottom:0;}
+.bar-line strong {text-align:right;font-size:16px;color:#173d4a;}
+.note { font-size:13px;color:#5b7580; padding:14px 16px;border-left:3px solid #1bb594;background:#f2faf6;border-radius:0 10px 10px 0;margin-top:16px; }
+.process {display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:8px 0 19px;}
+.process .panel{position:relative;}
+.process .arrow { position:absolute;right:-20px;top:38%;z-index:1;background:#0da384;color:#fff;width:27px;height:27px;border-radius:50%;display:grid;place-items:center; }
+.roccc { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px; }
+.roccc .panel {padding:17px;}
+.roccc .panel strong { display:block;color:#1b4353;font-size:17px; margin-bottom:5px; }
+.roccc .panel p {font-size:13px;}
+.pair-grid {display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;}
+.sleep-ring {width:min(230px,25vw);height:min(230px,25vw);min-width:175px;min-height:175px;background:conic-gradient(#7965da 0 24.4%,#deebe9 24.4% 100%);border-radius:50%;display:grid;place-items:center;position:relative;margin:4px auto 18px;}
+.sleep-ring::after {content:'';background:#fff;width:71%;height:71%;border-radius:50%;position:absolute;}
+.sleep-ring .inner {z-index:1;text-align:center;line-height:1.25;}
+.sleep-ring .inner strong {display:block;font-size:36px;color:#1b3544;letter-spacing:-.045em;}
+.sleep-ring .inner span {font-size:12px;color:#76848c;}
+.legend { display:flex;align-items:center;justify-content:center;gap:18px; flex-wrap:wrap;font-size:12px;color:#647d85; }
+.dot {display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle;background:#806bdd;}
+.dot.gray {background:#d6e5e2;}
+.corr-box {display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px;}
+.corr-box .panel {padding:23px;}
+.corr-value {font-size:clamp(37px,4.2vw,61px);font-weight:850;line-height:1.15;letter-spacing:-.06em;color:#6a58cf;margin:7px 0 3px;}
+.corr-value.green {color:#0c9077;}
+.corr-track {position:relative;height:16px;background:linear-gradient(to right,#f0edff 50%,#e7f4ef 50%);border-radius:10px;margin:25px 0 22px;}
+.corr-track:after {content:'';position:absolute;left:50%;top:-6px;height:28px;width:2px;background:#91a6ad;}
+.corr-neg {position:absolute;right:50%;height:16px;border-radius:10px 0 0 10px;background:#8b7ce5;}
+.rec-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.rec-card {padding:19px 20px;border-radius:17px;border:1px solid #e3eae8;background:#f8fbfa;display:flex;gap:17px;}
+.rec-no { flex:none; width:33px;height:33px;background:#e0f8ed;color:#087863;border-radius:11px;font-weight:850;display:grid;place-items:center; }
+.rec-card p {font-size:13px;color:#617784;margin-bottom:0;}
+.next-grid {display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.next-grid .panel{padding:23px;}
+.next-grid ul {padding-left:17px;margin:9px 0 0;color:#5c7480;font-size:14px;line-height:1.85;}
+.footer-nav {display:flex;justify-content:space-between;gap:16px;align-items:center;padding-top:17px;}
+.progress-info { display:flex; flex-direction:column;gap:7px; min-width:min(230px,34vw); }
+.progress-info .count {font-size:11px;color:#70878d;font-weight:750;letter-spacing:.1em;text-transform:uppercase;}
+.progress {height:5px;background:#d6e6e4;border-radius:6px;overflow:hidden;}
+.progress > div {height:100%;width:10%;background:#10a98a;border-radius:6px;transition:width .2s ease;}
+.buttons {display:flex;gap:9px;}
+.btn {border:1px solid #c8dedb;background:#fff;color:#174052;min-height:43px;padding:9px 16px;border-radius:12px;font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:9px;justify-content:center;}
+.btn:hover {background:#ebf6f2;}
+.btn.primary {background:#0d977c;border-color:#0d977c;color:#fff;}
+.btn.primary:hover {background:#0b7d68;}
+.btn:disabled {opacity:.4;cursor:not-allowed;}
+.slide-footnote {font-size:11px;color:#8b9fa4;margin-top:auto;padding-top:22px;}
+.end {background:radial-gradient(circle at 90% 12%,#ddf7ec,#fff 46%);}
+.end .end-cta {display:flex;gap:10px;flex-wrap:wrap;margin-top:19px;}
+.end .end-cta a {display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 20px;background:#0b957b;color:#fff;border-radius:12px;font-weight:800;font-size:14px;}
+.end .end-cta a.secondary {background:#edf8f5;color:#0c836c;}
+.skip-link {position:absolute;left:-9999px;top:auto;}
+.skip-link:focus {left:16px;top:12px;z-index:999;background:#fff;padding:10px;}
+@media(max-width:1100px){.app{grid-template-columns:208px minmax(0,1fr)}.sidebar{padding:23px 12px}.main{padding:25px}.slide{padding:36px}.cards{gap:9px}.panel{padding:15px}.cover .cover-orb{width:190px;height:190px;right:1%;top:11%}.cover-orb svg{width:98px}}
+@media(max-width:760px){body{overflow:auto}.app{display:block}.sidebar{position:static;padding:14px 14px 11px}.brand{padding-bottom:11px}.sidebar-label,.sidebar-footer{display:none}.slide-list{display:flex;flex-direction:row;overflow-x:auto;gap:4px;padding:2px 0 3px;scrollbar-width:thin}.slide-link{flex:none;width:auto;font-size:11px;padding:6px 9px;gap:5px}.nav-num{width:22px;height:22px;flex-basis:22px}.main{padding:18px 12px}.topline{margin-bottom:13px}.topline-right span{display:none}.stage{min-height:600px}.slide{min-height:610px;padding:25px 20px;border-radius:21px}.cover .intro{padding-top:20px}.cover .cover-orb{width:135px;height:135px;top:5%;right:-40px;opacity:.23}.cover .hero-sub{font-size:16px}.cover-bottom{gap:7px}.hero-stat{padding:11px}.hero-stat strong{font-size:22px}.hero-stat span{font-size:10px}.two-col,.pair-grid,.next-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.cards .panel{display:flex;gap:12px;align-items:flex-start}.cards .card-icon{flex:none;margin:0}.cards .panel p{font-size:13px}.process{grid-template-columns:repeat(3,1fr);gap:5px}.process .panel{padding:9px}.process .panel p{font-size:11px}.process .panel h3{font-size:12px}.process .arrow{display:none}.roccc{grid-template-columns:repeat(2,1fr);gap:8px}.roccc .panel{padding:11px}.roccc .panel strong{font-size:14px}.roccc .panel p{font-size:11px}.stat-row{gap:6px}.stat-tile{padding:10px}.stat-tile .smallcaps{font-size:9px}.big-n{font-size:25px}.big-n small{font-size:11px}.bar-line{grid-template-columns:85px minmax(0,1fr) 63px;gap:7px;font-size:12px}.bar-line strong{font-size:13px}.bar-chart{padding:17px 10px}.sleep-ring{width:195px;height:195px}.corr-box{gap:8px}.corr-box .panel{padding:14px}.corr-value{font-size:37px}.rec-grid{grid-template-columns:1fr;gap:9px}.rec-card{padding:13px}.slide-footnote{padding-top:10px}.footer-nav{padding:15px 5px}.btn{padding:9px 13px}.progress-info{min-width:130px}}
+@media(max-width:400px){.roccc{grid-template-columns:1fr}.stage{min-height:660px}.slide{min-height:680px}.stat-row .big-n{font-size:22px}.cover-bottom{grid-template-columns:1fr 1fr}.cover-bottom .hero-stat:last-child{grid-column:span 2}.sidebar{padding-bottom:9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+@media print{body{background:#fff}.app{display:block}.sidebar,.topline,.footer-nav{display:none!important}.main{padding:0}.stage{display:block}.slide,.slide.active{display:flex!important;page-break-after:always;break-after:page;min-height:95vh;border-radius:0;box-shadow:none;border:0;padding:35px 45px;animation:none}.slide-footnote{margin-top:auto}@page{size:landscape;margin:0}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#slide-stage">Skip to presentation</a>
+<div class="app">
+<aside class="sidebar" aria-label="Slide navigation">
+  <div class="brand"><div class="brand-symbol" aria-hidden="true">
+    <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M19.5 4.5c-7.7-.3-13.1 3.4-13.5 9.1-.1 2.9 2.1 5.2 4.9 5.2 5.2 0 8.7-6.1 8.6-14.3Z"/><path d="M5 21c2-5 5.4-8.9 11-12"/></svg></div>
+    <div><strong>Bellabeat Analysis</strong><small>Interactive case study</small></div>
+  </div>
+  <div class="sidebar-label">Explore the project</div>
+  <nav class="slide-list" id="slide-list" aria-label="Presentation slides">
+    <button class="slide-link active" data-slide="0"><span class="nav-num">01</span>Overview</button>
+    <button class="slide-link" data-slide="1"><span class="nav-num">02</span>Business task</button>
+    <button class="slide-link" data-slide="2"><span class="nav-num">03</span>Data preparation</button>
+    <button class="slide-link" data-slide="3"><span class="nav-num">04</span>Data quality</button>
+    <button class="slide-link" data-slide="4"><span class="nav-num">05</span>Activity insights</button>
+    <button class="slide-link" data-slide="5"><span class="nav-num">06</span>Sleep insights</button>
+    <button class="slide-link" data-slide="6"><span class="nav-num">07</span>Steps & sleep</button>
+    <button class="slide-link" data-slide="7"><span class="nav-num">08</span>Recommendations</button>
+    <button class="slide-link" data-slide="8"><span class="nav-num">09</span>Limitations & next steps</button>
+    <button class="slide-link" data-slide="9"><span class="nav-num">10</span>Explore more</button>
+  </nav>
+  <div class="sidebar-footer">Use the navigation, <strong>← →</strong> arrow keys, or Back / Next.<br><br>Source: <a href="https://www.kaggle.com/datasets/arashnic/fitbit" target="_blank" rel="noopener">Fitbit Fitness Tracker Data</a></div>
+</aside>
+<main class="main">
+  <div class="topline"><span class="eyebrow">Data analytics portfolio / Case study 01</span><div class="topline-right"><span>Fitbit data · 2016</span><span>Google Sheets</span></div></div>
+  <div class="stage" id="slide-stage" aria-live="polite" aria-atomic="true">
+    <section class="slide cover active" aria-label="Slide 1: Overview" data-title="Overview">
+      <div class="cover-orb" aria-hidden="true"><svg fill="none" stroke="#148e78" stroke-width="2.5" viewBox="0 0 130 130"><path d="M108 17C67 11 30 31 27 74c-2 27 17 42 38 39 31-4 47-44 43-96Z"/><path d="M21 121C38 80 58 56 94 38"/></svg></div>
+      <div class="intro">
+        <div class="slide-tag">Google Data Analytics capstone</div>
+        <h1>Smarter wellness.<br><span class="highlight">Better insights.</span></h1>
+        <p class="hero-sub">A Bellabeat case study exploring Fitbit movement and sleep data to inform evidence-led marketing ideas for the Leaf wellness tracker.</p>
+        <div class="cover-badges"><span class="pill">Activity patterns</span><span class="pill violet">Sleep behavior</span><span class="pill">Marketing recommendations</span></div>
+      </div>
+      <div class="cover-bottom">
+        <div class="hero-stat"><strong>8,515</strong><span>Average daily steps</span></div>
+        <div class="hero-stat"><strong>6.99 h</strong><span>Average recorded sleep</span></div>
+        <div class="hero-stat"><strong>410</strong><span>Matched records reported in the analysis</span></div>
+      </div>
+    </section>
+    <section class="slide" aria-label="Slide 2: Business task" data-title="Business task">
+      <div class="slide-tag">01 / Define the problem</div>
+      <h2>How can device data inform Bellabeat's marketing?</h2>
+      <p class="lead">Explore Fitbit smart-device usage and translate the patterns into ideas Bellabeat could test with prospective customers.</p>
+      <div class="two-col" style="margin-top:12px">
+        <div class="panel mint"><div class="smallcaps">Business objective</div><h3 style="font-size:26px;line-height:1.25;margin-top:12px">Turn everyday habits into useful wellness messaging.</h3><p>Focus on activity, sleep and how those behaviors may relate.</p></div>
+        <div class="panel white" style="background:#fff"><div class="smallcaps">Key questions</div>
+          <div class="question"><span class="qn">01</span><span>Which smart-device habits stand out?</span></div>
+          <div class="question"><span class="qn">02</span><span>What might these mean for Bellabeat users?</span></div>
+          <div class="question"><span class="qn">03</span><span>Which marketing ideas are worth testing?</span></div>
+        </div>
+      </div>
+      <div class="slide-footnote">Project focus: Bellabeat Leaf · Exploratory analysis, not a customer experiment</div>
+    </section>
+    <section class="slide" aria-label="Slide 3: Data preparation" data-title="Data preparation">
+      <div class="slide-tag">02 / Prepare the data</div>
+      <h2>From raw records to analysis-ready data.</h2>
+      <p class="lead">Two Fitbit CSV files were examined in Google Sheets, with participant IDs and dates aligned for activity–sleep comparisons.</p>
+      <div class="process">
+        <div class="panel"><div class="smallcaps">Daily activity</div><div class="big-n" style="margin:10px 0">940</div><p>Records in <code>dailyActivity_merged.csv</code></p><span class="arrow">›</span></div>
+        <div class="panel"><div class="smallcaps">Sleep records</div><div class="big-n" style="margin:10px 0">413</div><p>Rows in <code>sleepDay_merged.csv</code></p><span class="arrow">›</span></div>
+        <div class="panel mint"><div class="smallcaps">After deduplication</div><div class="big-n" style="margin:10px 0">410</div><p>Unique sleep rows after removing 3 duplicates</p></div>
+      </div>
+      <div class="stat-row" style="margin-top:7px">
+        <div class="stat-tile"><span class="smallcaps">Activity participants</span><div class="big-n">33</div></div>
+        <div class="stat-tile"><span class="smallcaps">Sleep participants</span><div class="big-n">24</div></div>
+        <div class="stat-tile"><span class="smallcaps">Collection window</span><div class="big-n" style="font-size:24px;margin-top:6px">Apr–May <small>2016</small></div></div>
+      </div>
+      <div class="note">Quality checks included duplicates, missing values, zero-step entries, and consistency of IDs and dates.</div>
+    </section>
+    <section class="slide" aria-label="Slide 4: Data quality" data-title="Data quality">
+      <div class="slide-tag">03 / Evaluate credibility</div>
+      <h2>A useful dataset, with real limitations.</h2>
+      <p class="lead">ROCCC helps clarify what this public Fitbit sample can—and cannot—tell us.</p>
+      <div class="roccc">
+        <div class="panel"><strong>R · Reliable</strong><p>Somewhat useful, but based on a limited participant sample.</p></div>
+        <div class="panel"><strong>O · Original</strong><p>Third-party Fitbit data, not collected by Bellabeat.</p></div>
+        <div class="panel"><strong>C · Comprehensive</strong><p>33 activity and 24 sleep participants; demographics are limited.</p></div>
+        <div class="panel"><strong>C · Current</strong><p>Collected in 2016, so behavior may differ today.</p></div>
+        <div class="panel"><strong>C · Cited</strong><p>Public dataset attributed to Mobius on Kaggle.</p></div>
+        <div class="panel violet"><strong>Interpret carefully</strong><p>Findings are exploratory, not representative of all Bellabeat customers.</p></div>
+      </div>
+      <div class="slide-footnote">Dataset: Fitbit Fitness Tracker Data · Apr 12–May 12, 2016</div>
+    </section>
+    <section class="slide" aria-label="Slide 5: Activity insights" data-title="Activity insights">
+      <div class="slide-tag">04 / Activity findings</div>
+      <h2>Daily movement wasn't uniform.</h2>
+      <p class="lead">Sunday stood out as the day with the lowest reported average step count.</p>
+      <div class="stat-row">
+        <div class="stat-tile"><span class="smallcaps">Mean daily steps</span><div class="big-n">8,515</div></div>
+        <div class="stat-tile"><span class="smallcaps">Median daily steps</span><div class="big-n">8,913</div></div>
+        <div class="stat-tile"><span class="smallcaps">Sunday average</span><div class="big-n" style="color:#7869d5">6,933</div></div>
+      </div>
+      <div class="bar-chart" role="img" aria-label="Comparison: overall daily mean 8,515 steps and Sunday average 6,933 steps">
+        <div class="bar-line"><span>Overall average</span><div class="bar-track"><div class="bar-fill" style="width:85.15%"></div></div><strong>8,515</strong></div>
+        <div class="bar-line"><span>Sunday average</span><div class="bar-track"><div class="bar-fill sunday" style="width:69.33%"></div></div><strong>6,933</strong></div>
+        <div class="muted" style="font-size:11px;text-align:right">Bar scale: 0–10,000 steps</div>
+      </div>
+      <div class="note"><strong>Opportunity:</strong> Test gentle weekend movement prompts. Sunday-specific engagement is a hypothesis—not a proven marketing result.</div>
+    </section>
+    <section class="slide" aria-label="Slide 6: Sleep insights" data-title="Sleep insights">
+      <div class="slide-tag">05 / Sleep findings</div>
+      <h2>Sleep duration varied substantially.</h2>
+      <p class="lead">Nearly one quarter of matched records captured fewer than six hours of sleep.</p>
+      <div class="pair-grid">
+        <div class="panel white" style="padding:23px"><div class="smallcaps">Duration summary</div>
+          <div style="padding:15px 0 7px"><div class="big-n">6.99 <small>hours</small></div><div class="muted" style="font-size:13px">Average sleep</div></div>
+          <div style="height:1px;background:#e0ebe9;margin:16px 0"></div>
+          <div class="big-n">7.21 <small>hours</small></div><div class="muted" style="font-size:13px">Median sleep</div>
+        </div>
+        <div class="panel white" style="text-align:center;padding:18px"><div class="smallcaps">Share of matched records below 6 hours</div>
+          <div class="sleep-ring" role="img" aria-label="24.4 percent of matched records reported fewer than six hours of sleep"><div class="inner"><strong>24.4%</strong><span>under 6 hours</span></div></div>
+          <div class="legend"><span><i class="dot"></i>Under 6 hours</span><span><i class="dot gray"></i>6+ hours</span></div>
+        </div>
+      </div>
+      <div class="note"><strong>Opportunity:</strong> Make sleep-awareness features prominent in messaging, without implying these figures represent all customers.</div>
+    </section>
+    <section class="slide" aria-label="Slide 7: Steps and sleep correlation" data-title="Steps & sleep">
+      <div class="slide-tag">06 / Explore relationships</div>
+      <h2>More steps did not mean longer sleep.</h2>
+      <p class="lead">The data showed a weak negative linear relationship, even after removing unusually short sleep records.</p>
+      <div class="corr-box">
+        <div class="panel white"><span class="smallcaps">Full matched sample</span><div class="corr-value">−0.190</div><p>Pearson's r · 410 records</p><div class="corr-track"><div class="corr-neg" style="width:9.5%"></div></div><span class="muted" style="font-size:12px">Weak negative association</span></div>
+        <div class="panel violet"><span class="smallcaps">Sensitivity check</span><div class="corr-value">−0.295</div><p>388 records after excluding 22 with less than 3 hours of sleep</p><div class="corr-track"><div class="corr-neg" style="width:14.75%"></div></div><span class="muted" style="font-size:12px">The negative relationship persisted</span></div>
+      </div>
+      <div class="note"><strong>Important:</strong> Correlation is not causation. These results do not show that walking more leads to worse sleep.</div>
+    </section>
+    <section class="slide" aria-label="Slide 8: Recommendations" data-title="Recommendations">
+      <div class="slide-tag">07 / Translate findings</div>
+      <h2>Four marketing ideas worth testing.</h2>
+      <p class="lead">Use the observed patterns to generate campaign hypotheses—not definitive claims about customers.</p>
+      <div class="rec-grid">
+        <div class="rec-card"><span class="rec-no">01</span><div><h3>Weekend movement nudges</h3><p>Experiment with supportive Sunday activity reminders and mini-challenges.</p></div></div>
+        <div class="rec-card"><span class="rec-no">02</span><div><h3>Sleep-awareness messaging</h3><p>Highlight tracking and reflection tools for users monitoring sleep habits.</p></div></div>
+        <div class="rec-card"><span class="rec-no">03</span><div><h3>Personalized wellness journeys</h3><p>Segment messages by observed habits rather than assuming all users need the same advice.</p></div></div>
+        <div class="rec-card"><span class="rec-no">04</span><div><h3>Measure what works</h3><p>Test engagement and retention outcomes with current Bellabeat data before scaling.</p></div></div>
+      </div>
+      <div class="note"><strong>Strategic framing:</strong> Make wellness tracking feel achievable, consistent, and responsive to individual routines.</div>
+    </section>
+    <section class="slide" aria-label="Slide 9: Limitations and next steps" data-title="Limitations & next steps">
+      <div class="slide-tag">08 / Keep conclusions honest</div>
+      <h2>What we know—and what comes next.</h2>
+      <div class="next-grid" style="margin-top:10px">
+        <div class="panel orange"><div class="smallcaps">Limitations</div><h3 style="margin-top:9px">Keep interpretation cautious</h3><ul><li>Small participant samples</li><li>Limited demographics and context</li><li>Historical data from 2016</li><li>Observational associations only</li></ul></div>
+        <div class="panel mint"><div class="smallcaps">Portfolio roadmap</div><h3 style="margin-top:9px">Make the analysis reproducible</h3><ul><li>Publish data-cleaning methods</li><li>Add Tableau Public visuals</li><li>Link the dashboard from this deck</li><li>Validate recommendations with newer data</li></ul></div>
+      </div>
+      <div class="note">This presentation summarizes analysis currently documented in the repository. A live Tableau dashboard has not been linked yet.</div>
+      <div class="slide-footnote">Method: Google Sheets · Visualization roadmap: Tableau Public</div>
+    </section>
+    <section class="slide end" aria-label="Slide 10: Explore more" data-title="Explore more">
+      <div class="slide-tag">Thank you for exploring</div>
+      <h1 style="max-width:780px;margin-top:6vh">Small patterns.<br><span class="highlight">Practical possibilities.</span></h1>
+      <p class="lead">The Bellabeat case study combines activity, sleep, data-quality checks and cautious marketing recommendations into one exploratory analysis.</p>
+      <div class="end-cta"><a href="https://github.com/Grin-Sky/Bellabeat-Wellness-Analysis" target="_blank" rel="noopener">Explore the GitHub repository ↗</a><a href="https://www.kaggle.com/datasets/arashnic/fitbit" target="_blank" rel="noopener" class="secondary">View the dataset ↗</a></div>
+      <div style="margin-top:auto;padding-top:52px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="pill">Google Sheets</span><span class="pill violet">Tableau dashboard: next phase</span><span class="pill">Google Data Analytics capstone</span></div>
+      <div class="slide-footnote">All statistics and methodological details are based on the project's existing GitHub README.</div>
+    </section>
+  </div>
+  <div class="footer-nav" aria-label="Presentation controls">
+    <div class="progress-info"><span class="count" id="slide-counter">Slide 01 of 10</span><div class="progress" aria-hidden="true"><div id="progress-fill"></div></div></div>
+    <div class="buttons"><button class="btn" id="prev-button" type="button" disabled aria-label="Go to previous slide">← Back</button><button class="btn primary" id="next-button" type="button" aria-label="Go to next slide">Next →</button></div>
+  </div>
+</main>
+</div>
+<script>
+(function(){
+  'use strict';
+  const slides=Array.from(document.querySelectorAll('.slide'));
+  const links=Array.from(document.querySelectorAll('.slide-link'));
+  const prev=document.getElementById('prev-button');
+  const next=document.getElementById('next-button');
+  const counter=document.getElementById('slide-counter');
+  const fill=document.getElementById('progress-fill');
+  let current=0;
+  function move(i,updateHash=true){
+    if(!Number.isInteger(i))return;
+    current=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,j)=>{s.classList.toggle('active',j===current);s.setAttribute('aria-hidden',String(j!==current));});
+    links.forEach((b,j)=>{b.classList.toggle('active',j===current);if(j===current)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+    counter.textContent='Slide '+String(current+1).padStart(2,'0')+' of '+String(slides.length).padStart(2,'0');
+    fill.style.width=((current+1)*100/slides.length)+'%';
+    prev.disabled=current===0;
+    next.textContent=current===slides.length-1?'↺ Restart':'Next →';
+    next.setAttribute('aria-label',current===slides.length-1?'Restart presentation':'Go to next slide');
+    if(updateHash){try{history.replaceState(null,'','#slide-'+(current+1));}catch(e){location.hash='slide-'+(current+1);}}
+    if(links[current]&&window.innerWidth<760)links[current].scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+  links.forEach((b,i)=>b.addEventListener('click',()=>move(i)));
+  prev.addEventListener('click',()=>move(current-1));
+  next.addEventListener('click',()=>move(current===slides.length-1?0:current+1));
+  document.addEventListener('keydown',(e)=>{const el=document.activeElement;const tag=el&&el.tagName;if(e.altKey||e.ctrlKey||e.metaKey||tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();move(current+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();move(current-1)}else if(e.key==='Home'){move(0)}else if(e.key==='End'){move(slides.length-1)}});
+  window.addEventListener('hashchange',()=>{const match=location.hash.match(/^#slide-(\d+)$/);if(match)move(Number(match[1])-1,false)});
+  const match=location.hash.match(/^#slide-(\d+)$/);move(match?Number(match[1])-1:0,false);
+})();
+</script>
+</body>
+</html>
