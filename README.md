@@ -79,6 +79,40 @@ The analysis examined 410 matched activity and sleep records to understand daily
 
 **Insight:** Higher step counts were not associated with longer sleep in this sample. The relationship remained negative after the sensitivity check, but correlation does not establish causation.
 
+
+## Marketing Recommendations
+
+Based on the analysis, three strategies are proposed for Bellabeat:
+
+### 1. Encourage Consistent Activity
+- Introduce personalized movement reminders and achievable daily step goals.
+- Consider weekend engagement campaigns, particularly on Sundays when average activity was lowest.
+
+### 2. Promote Sleep Awareness
+- Highlight Leaf's sleep-tracking features in wellness marketing.
+- Encourage users to monitor sleep consistency alongside physical activity.
+- Provide personalized insights without assuming that higher activity automatically improves sleep.
+
+### 3. Strengthen Personalized Engagement
+- Use activity and sleep trends to develop relevant wellness messages.
+- Explore personalized challenges, progress summaries, and gentle reminders to encourage sustained engagement.
+
+## Conclusion
+
+The analysis revealed variations in daily activity, a notable proportion of short sleep records, and a weak negative relationship between steps and sleep duration.
+
+These findings suggest opportunities for Bellabeat to support consistent movement and greater sleep awareness through personalized engagement.
+
+However, because the dataset is historical and contains a limited participant sample, the recommendations should be validated using more recent and representative customer data.
+
+## Next Steps
+
+- Validate findings using a larger, more recent dataset.
+- Explore additional behavioral patterns and user segments.
+- Evaluate the effectiveness of proposed engagement strategies through controlled testing.
+
+
+
 ### Key Takeaway
 
 The findings suggest opportunities for Bellabeat to promote consistent physical activity and sleep awareness through personalized wellness messaging. However, the limited sample and historical data require cautious interpretation.
