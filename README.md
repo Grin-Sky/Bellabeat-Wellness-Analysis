@@ -2,6 +2,16 @@
 # Bellabeat Wellness Analysis
 ### Google Data Analytics Capstone Project
 
+
+## Interactive Project Presentation
+
+🚀 **[Explore the Bellabeat Interactive Dashboard & Case Study](https://grin-sky.github.io/Bellabeat-Wellness-Analysis/)**
+
+Explore the project through an interactive, slide-based presentation featuring key findings, activity and sleep patterns, and business recommendations.
+
+For a detailed explanation of the methodology, analysis, and conclusions, continue reading below.
+
+
 ## Project Overview
 
 Bellabeat is a wellness technology company that develops smart products designed to help women monitor and improve their health.
