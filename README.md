@@ -115,7 +115,7 @@ These findings suggest opportunities for Bellabeat to support consistent movemen
 
 However, because the dataset is historical and contains a limited participant sample, the recommendations should be validated using more recent and representative customer data.
 
-## Next Steps
+## Future Research Opportunities
 
 - Validate findings using a larger, more recent dataset.
 - Explore additional behavioral patterns and user segments.
