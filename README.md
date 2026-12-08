@@ -121,6 +121,14 @@ However, because the dataset is historical and contains a limited participant sa
 - Explore additional behavioral patterns and user segments.
 - Evaluate the effectiveness of proposed engagement strategies through controlled testing.
 
+  
+## Spreadsheet Analysis
+
+📊 **[Explore the Google Sheets Analysis](https://docs.google.com/spreadsheets/d/1ebWyDTYtFEh33kx7E6KxVXxnHBPloeHSyRCAXAOh_Do/edit?usp=sharing)**
+
+Explore the original analytical workflow through a view-only portfolio workbook containing data cleaning, quality checks, formulas, summary statistics, and participant-level analysis.
+
+The workbook includes 13 worksheets documenting the preparation and analysis of Fitbit activity and sleep data.
 
 ### Live Tableau Dashboard
 
