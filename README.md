@@ -122,6 +122,12 @@ However, because the dataset is historical and contains a limited participant sa
 - Evaluate the effectiveness of proposed engagement strategies through controlled testing.
 
 
+### Live Tableau Dashboard
+
+📊 **[Explore the Bellabeat Tableau Story](https://public.tableau.com/app/profile/grin.sky/viz/BellabeatLeafMovementSleepInsights/BellabeatLeafFromInsightstoAction)**
+
+Interact with the original Tableau visualizations, explore activity and sleep patterns, and review the findings behind the business recommendations.
+
 
 ### Key Takeaway
 
